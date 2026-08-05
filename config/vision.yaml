@@ -1,0 +1,38 @@
+%YAML:1.0
+---
+# All lengths are metres; camera coordinates are x-right, y-down, z-forward.
+camera:
+  camera_matrix: !!opencv-matrix
+    rows: 3
+    cols: 3
+    dt: d
+    data: [ 1500., 0., 640., 0., 1500., 512., 0., 0., 1. ]
+  distortion: !!opencv-matrix
+    rows: 1
+    cols: 5
+    dt: d
+    data: [ 0., 0., 0., 0., 0. ]
+  # Translation from camera origin to gun-barrel origin, in camera coordinates.
+  camera_to_barrel: [ 0.0, 0.0, 0.0 ]
+
+detector:
+  model_path: "E:/workspace/yolo/runs/detect/runs/train/armor_exp/weights/best.onnx"
+  input_width: 640
+  input_height: 640
+  confidence_threshold: 0.40
+  nms_threshold: 0.45
+  enemy_color: "red"             # red or blue
+  light_threshold: 60
+  use_traditional_fallback: 1
+
+armor:
+  small_width: 0.135
+  small_height: 0.055
+  large_width: 0.225
+  large_height: 0.055
+
+ballistic:
+  bullet_speed: 28.0
+  gravity: 9.80665
+  system_latency_ms: 35.0
+  max_flight_time: 2.0

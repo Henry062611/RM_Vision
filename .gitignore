@@ -1,0 +1,9 @@
+# Generated build artifacts
+build/
+out/
+.vs/
+*.user
+*.suo
+models/*.onnx
+*.mp4
+*.avi
